@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS2 Command Hub</title>
+    <meta
+      name="description"
+      content="Поиск по командам и convars Counter-Strike 2: сервер, боты, практика, HUD, FPS и многое другое."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <h1>CS2 команды</h1>
+          <p class="topbar-text">Умный поиск по обычным фразам, командам и convars.</p>
+        </div>
+        <div class="stats-card compact-stats">
+          <div>
+            <span class="stats-label">Всего</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div>
+            <span class="stats-label">Найдено</span>
+            <strong id="visibleCount">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="search-card search-hero">
+        <label class="search-label" for="searchInput">Что тебе нужно найти</label>
+        <div class="search-row">
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            placeholder="Например: голосовой, выдать нож, урон по своим, защита, создать сервер"
+          />
+          <button id="clearSearch" type="button" class="ghost-button">Очистить</button>
+        </div>
+        <div id="quickExamples" class="quick-examples"></div>
+        <div id="filterChips" class="chip-grid compact-chip-grid"></div>
+      </section>
+
+      <section class="mini-info">
+        <div class="mini-panel">
+          <strong>Поиск понимает обычные фразы</strong>
+          <p>Например: `как включить голосовой чат для всех`, `как выдать нож`, `как убрать урон по своим`.</p>
+        </div>
+        <div class="mini-panel">
+          <strong>Важно</strong>
+          <p>Часть команд требует `sv_cheats 1`. Пометки `developmentonly` и `defensive` означают возможные ограничения.</p>
+        </div>
+      </section>
+
+      <main class="results-only">
+        <section class="results-column">
+          <div class="results-head">
+            <div>
+              <p class="results-kicker">Каталог</p>
+              <h2 id="resultsTitle">Все записи</h2>
+            </div>
+            <p id="resultsMeta" class="results-meta"></p>
+          </div>
+
+          <div id="resultsGrid" class="results-grid"></div>
+
+          <div class="load-more-wrap">
+            <button id="loadMoreButton" class="primary-button" type="button">Показать ещё</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./catalog-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+  </html>
